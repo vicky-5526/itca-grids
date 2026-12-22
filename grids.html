@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Grid in 44 Lines</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #f4f4f9; }
+    
+    /* 1. Turn the container into a 3-column grid with 10px spacing */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+      gap: 10px;                             /* Space between boxes */
+      max-width: 600px;
+    }
+
+    /* 2. Style every grid box */
+    .box {
+      background: #2563eb;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      border-radius: 6px;
+    }
+
+    /* 3. Make specific boxes stretch across columns or rows */
+    .wide { grid-column: span 2; background: #0d9488; }
+    .tall { grid-row: span 2; background: #7c3aed; }
+  </style>
+</head>
+<body>
+
+  <h2>CSS Grid Explained</h2>
+  <p><strong>display: grid</strong> arranges items into rows and columns.</p>
+
+  <div class="grid-container">
+    <div class="box wide">Wide Box (Spans 2 Columns)</div>
+    <div class="box tall">Tall Box (Spans 2 Rows)</div>
+    <div class="box">Box 3 (1fr)</div>
+    <div class="box">Box 4 (1fr)</div>
+  </div>
+
+</body>
+</html>
